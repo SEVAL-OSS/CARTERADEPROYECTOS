@@ -53,6 +53,13 @@ class Barbero(BaseModel):
     descripcion: Optional[str] = None
     activo: bool = True
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    
+    def dict(self, **kwargs):
+        d = super().dict(**kwargs)
+        # Convertir datetime to string para MongoDB
+        if isinstance(d.get('created_at'), datetime):
+            d['created_at'] = d['created_at'].isoformat()
+        return d
 
 class BarberoCreate(BaseModel):
     nombre: str
