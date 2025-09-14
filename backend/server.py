@@ -97,6 +97,13 @@ class Cliente(BaseModel):
     telefono: str
     email: Optional[EmailStr] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    
+    def dict(self, **kwargs):
+        d = super().dict(**kwargs)
+        # Convertir datetime to string para MongoDB
+        if isinstance(d.get('created_at'), datetime):
+            d['created_at'] = d['created_at'].isoformat()
+        return d
 
 class ClienteCreate(BaseModel):
     nombre: str
