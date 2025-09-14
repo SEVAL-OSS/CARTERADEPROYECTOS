@@ -101,6 +101,17 @@ class Cita(BaseModel):
     notas: Optional[str] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+    
+    def dict(self, **kwargs):
+        d = super().dict(**kwargs)
+        # Convertir date y time to strings para MongoDB
+        if isinstance(d.get('fecha'), date):
+            d['fecha'] = d['fecha'].isoformat()
+        if isinstance(d.get('hora_inicio'), time):
+            d['hora_inicio'] = d['hora_inicio'].isoformat()
+        if isinstance(d.get('hora_fin'), time):
+            d['hora_fin'] = d['hora_fin'].isoformat()
+        return d
 
 class CitaCreate(BaseModel):
     cliente: ClienteCreate
