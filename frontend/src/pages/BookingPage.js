@@ -87,8 +87,12 @@ const BookingPage = () => {
     try {
       setLoading(true);
       const citaData = {
-        ...formData,
-        fecha: format(formData.fecha, 'yyyy-MM-dd')
+        cliente: formData.cliente,
+        barbero_id: formData.barbero_id,
+        servicio_id: formData.servicio_id,
+        fecha: format(formData.fecha, 'yyyy-MM-dd'),
+        hora_inicio: formData.hora_inicio,
+        notas: formData.notas
       };
       
       await appointmentsAPI.create(citaData);
